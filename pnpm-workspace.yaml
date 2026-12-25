@@ -1,0 +1,4 @@
+allowBuilds:
+  "@vscode/vsce-sign": true
+overrides:
+  "@vscode/vsce>minimatch": 11.0.22
