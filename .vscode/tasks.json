@@ -6,15 +6,13 @@
 // ${fileExtname}: the current opened file's extension
 // ${cwd}: the current working directory of the spawned process
 
-// A task runner that calls a custom npm script that compiles the extension.
+// A task runner that compiles the extension in watch mode.
 {
     "version": "2.0.0",
 
-    // we want to run npm
-    "command": "npm",
+    "command": "npx",
 
-    // we run the custom script "compile" as defined in package.json
-    "args": ["run", "compile", "--loglevel", "silent"],
+    "args": ["--yes", "pnpm@12.30.1", "run", "watch"],
 
     // The tsc compiler is started in watching mode
     "isBackground": true,
@@ -23,14 +21,14 @@
     "problemMatcher": "$tsc-watch",
     "tasks": [
         {
-            "label": "npm",
+            "label": "pnpm",
             "type": "shell",
-            "command": "npm",
+            "command": "npx",
             "args": [
+                "--yes",
+                "pnpm@12.30.1",
                 "run",
-                "compile",
-                "--loglevel",
-                "silent"
+                "watch"
             ],
             "isBackground": true,
             "problemMatcher": "$tsc-watch",
