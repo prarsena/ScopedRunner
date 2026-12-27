@@ -128,7 +128,7 @@
     "sbom": "pnpm sbom --sbom-format cyclonedx --prod --lockfile-only --out scopedrunner-sbom.cdx.json"
   },
   "devDependencies": {
-    "@types/node": "18.19.130",
+    "@types/node": "26.6.12",
     "@types/vscode": "1.95.0",
     "@vscode/test-electron": "4.0.0",
     "@vscode/vsce": "4.1.1",
