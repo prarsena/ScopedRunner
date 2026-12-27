@@ -1,0 +1,47 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+  id-token: write
+  attestations: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: 26.x
+          cache: pnpm
+      - name: Verify release tag
+        run: node -e "if (process.env.GITHUB_REF_NAME !== 'v' + require('./package.json').version) process.exit(1)"
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm audit
+      - run: pnpm run lint
+      - run: pnpm exec vsce package --no-dependencies --out scopedrunner.vsix
+      - run: xvfb-run -a pnpm run test:host
+      - run: pnpm run sbom
+      - name: Attest build provenance
+        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4
+        with:
+          subject-path: scopedrunner.vsix
+      - name: Attest SBOM
+        uses: actions/attest-sbom@c604332985a26aa8cf1bdc465b92731239ec6b9e # v4
+        with:
+          subject-path: scopedrunner.vsix
+          sbom-path: scopedrunner-sbom.cdx.json
+      - name: Publish VS Code Marketplace
+        run: pnpm exec vsce publish --oidc --packagePath scopedrunner.vsix
+      - name: Publish Open VSX
+        run: pnpm exec ovsx publish scopedrunner.vsix --trusted-publishing
+      - name: Publish GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" scopedrunner.vsix scopedrunner-sbom.cdx.json --generate-notes
