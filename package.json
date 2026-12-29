@@ -2,7 +2,7 @@
   "name": "scopedrunner",
   "displayName": "ScopedRunner",
   "description": "A trust-aware VS Code runner with explicit per-language commands and argument isolation.",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "publisher": "peterarsenaultindustries",
   "icon": "images/scopedrunner-icon.png",
   "license": "MIT",

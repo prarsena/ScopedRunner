@@ -26,7 +26,7 @@ With Node.js 26 installed, build and install the extension from this directory:
 ```sh
 npx --yes pnpm@12.30.1 install --frozen-lockfile
 npx --yes pnpm@12.30.1 run package
-code --install-extension scopedrunner-0.1.0.vsix
+code --install-extension scopedrunner-0.1.1.vsix
 ```
 
 ## Usage

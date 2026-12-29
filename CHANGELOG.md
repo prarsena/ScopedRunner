@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.1
+
+- Publish ScopedRunner to the Visual Studio Marketplace and Open VSX.
+
 ## 0.1.0
 
 - Introduce ScopedRunner, a trust-aware VS Code extension for running files with
